@@ -135,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         for (const [categoria, imagen] of Object.entries(categorias)) {
             const btnCategoria = document.createElement("button");
+            btnCategoria.type = "button";
             btnCategoria.classList.add("btnCategoria");
             btnCategoria.dataset.categoria = categoria;
             btnCategoria.textContent = categoria;
