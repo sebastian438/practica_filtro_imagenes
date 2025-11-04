@@ -1,11 +1,22 @@
+/**
+ * Práctica filtro de imágenes
+ * ---------------------------
+ * Aplicación que muestra una galería filtrable por categoría.
+ * Usa un objeto `categorias` como base de datos local y un objeto `estado`
+ * para recordar la categoría activa y la imagen seleccionada.
+ * Flujo general:
+ *   1. El usuario elige una categoría → se renderiza la lista de imágenes.
+ *   2. El usuario selecciona una miniatura → se actualiza la imagen principal.
+ */
+
 document.addEventListener("DOMContentLoaded", () => {
-    // Referencias al DOM
+    // Referencias a los elementos del DOM
     const cats = document.getElementById("cats");
     const info = document.getElementById("info");
     const principal = document.getElementById("principal");
     const relacionadas = document.getElementById("relacionadas");
 
-    // Datos
+    // Datos base: categorías con sus imágenes
     const categorias = {
         viajes: [
             { id: 1, src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e", alt: "Playa tropical al atardecer", titulo: "Atardecer en Maldivas" },
@@ -33,13 +44,15 @@ document.addEventListener("DOMContentLoaded", () => {
         ]
     };
 
-    // Estado global
+    // Estado global: categoría activa e imagen seleccionada
     const estado = {
         categoriaActiva: null,
         idSeleccionada: null
     };
 
-    // Renders
+    // --- Funciones de renderizado ---
+
+    // Pinta los botones de categoría y marca la activa
     const renderCategorias = ({ categoriaActiva }) => {
         cats.innerHTML = "";
         const fragment = document.createDocumentFragment();
@@ -62,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cats.appendChild(fragment);
     };
 
+    // Muestra el texto de resultados según la categoría activa
     const renderInfo = ({ categoriaActiva }) => {
         info.textContent = "";
 
@@ -74,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `Se han encontrado ${categorias[categoriaActiva].length} imágenes del tag ${categoriaActiva}`;
     };
 
+    // Muestra la imagen principal seleccionada
     const renderPrincipal = ({ categoriaActiva, idSeleccionada }) => {
         principal.innerHTML = "";
         if (!categoriaActiva || !categorias[categoriaActiva]) return;
@@ -98,6 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
         principal.appendChild(fragment);
     };
 
+    // Renderiza las miniaturas relacionadas (todas menos la principal)
     const renderRelacionadas = ({ categoriaActiva, idSeleccionada }) => {
         relacionadas.innerHTML = "";
         if (!categoriaActiva || !categorias[categoriaActiva]) return;
@@ -132,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
         relacionadas.appendChild(fragment);
     };
 
+    // Llama a todos los renders parciales en orden
     const render = (estadoActual) => {
         renderCategorias(estadoActual);
         renderInfo(estadoActual);
@@ -139,13 +156,15 @@ document.addEventListener("DOMContentLoaded", () => {
         renderRelacionadas(estadoActual);
     };
 
-    // Listeners
+    // --- Listeners ---
+
+    // Delegación: gestionar clics en los botones de categoría
     cats.addEventListener("click", (e) => {
         const btnCategoria = e.target.closest(".btnCategoria");
         if (!btnCategoria) return;
 
         const categoria = btnCategoria.dataset.categoria;
-        if (!categorias[categoria]) return; // control de errores básico
+        if (!categorias[categoria]) return; // control de errores
 
         estado.categoriaActiva = categoria;
         estado.idSeleccionada = null;
@@ -153,6 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
         render(estado);
     });
 
+    // Delegación: al hacer clic en una miniatura, cambiar imagen principal
     relacionadas.addEventListener("click", (e) => {
         const miniatura = e.target.closest(".miniatura");
         if (!miniatura) return;
@@ -164,6 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
         render(estado);
     });
 
-    // Init
+    // Render inicial
     render(estado);
 });
