@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 0 1rem;
+}
+
+main>* {
+    margin-bottom: 1.5rem;
+}
+
+#cats {
+    display: flex;
+    gap: 0.5rem;
+    /* espacio entre botones */
+    overflow-x: auto;
+    /* permite scroll horizontal si no caben */
+    padding-bottom: 0.5rem;
+    /* evita que el scroll tope el contenido */
+}
+
+#cats button {
+    padding: 0.5rem 1rem;
+    /* espacio interno suficiente */
+    border: none;
+    /* quita borde por defecto */
+    border-radius: 0.5rem;
+    /* bordes redondeados suaves */
+    background-color: #e2e8f0;
+    /* gris claro neutro */
+    color: #1e293b;
+    /* texto oscuro legible */
+    font: inherit;
+    /* usa la tipografía base */
+    cursor: pointer;
+    /* muestra mano al pasar */
+    transition: background-color 0.2s, outline 0.2s;
+}
+
+#cats button:hover {
+    background-color: #cbd5e1;
+    /* tono más oscuro al pasar */
+}
+
+#cats button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#cats button[aria-pressed="true"] {
+    background-color: #2563eb;
+    /* azul al estar activa */
+    color: white;
+    font-weight: 600;
+}
+
+#cats button[aria-pressed="true"]:hover {
+    background-color: #1d4ed8;
+}
+
+#principal {
+    text-align: center;
+    /* centra imagen y texto */
+    background-color: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#principal img {
+    display: block;
+    /* elimina espacio blanco inferior */
+    max-width: 100%;
+    /* nunca supera el ancho del contenedor */
+    height: auto;
+    /* mantiene proporción original */
+    border-radius: 0.5rem;
+    /* opcional, esquinas suaves */
+    margin: 0 auto;
+    /* centra la imagen como bloque */
+    border: 3px solid #2563eb;
+}
+
+#principal figcaption {
+    margin-top: 0.5rem;
+    /* espacio entre imagen y texto */
+    font-weight: 600;
+    color: #1e293b;
+}
+
+#relacionadas {
+    display: grid;
+    /* organiza las miniaturas en cuadrículas */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /* crea columnas flexibles de al menos 140px */
+    gap: 1rem;
+    /* separación entre miniaturas */
+}
+
+.miniatura {
+    display: flex;
+    /* usa flexbox dentro de cada tarjeta */
+    flex-direction: column;
+    /* coloca título arriba e imagen debajo */
+    align-items: center;
+    /* centra horizontalmente los contenidos */
+    padding: 0.5rem;
+    /* espacio interno */
+    border: 2px solid transparent;
+    /* sin borde */
+    border-radius: 0.5rem;
+    /* esquinas redondeadas */
+    background-color: #f1f5f9;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.miniatura:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+.miniatura:focus-visible {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.miniatura h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.miniatura img {
+    display: block;
+    /* elimina espacios blancos extra del inline */
+    width: 100%;
+    /* ocupa todo el ancho disponible del contenedor */
+    max-width: 120px;
+    /* no sobrepasa 120px de ancho */
+    height: 80px;
+    /* altura fija para uniformar miniaturas */
+    object-fit: cover;
+    /* recorta la imagen sin deformarla */
+    border-radius: 0.4rem;
+    /* esquinas redondeadas en la imagen */
+}
+
+.miniatura[aria-current="true"] {
+    border-color: #2563eb;
+    background-color: #dbeafe;
+    font-weight: 600;
+}
+
+#info {
+    margin: 1rem 0;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .galeria {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        /* izquierda grande, derecha miniaturas */
+        gap: 2rem;
+        align-items: start;
+    }
+
+    /* #principal y #relacionadas ya se colocan solos en columnas 1 y 2 */
+
+    #relacionadas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+    }
+
+    body {
+        padding: 0 3rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    #cats {
+        justify-content: center;
+    }
+
+    #info {
+        max-width: 700px;
+        margin: 1rem auto;
+        font-size: 1rem;
+    }
+
+    .miniatura {
+        padding: 0.75rem;
+    }
+
+    #principal {
+        padding: 2rem;
+    }
+}
